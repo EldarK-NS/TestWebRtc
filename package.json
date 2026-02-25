@@ -4,16 +4,24 @@
   "private": true,
   "scripts": {
     "android": "react-native run-android",
-    "ios": "react-native run-ios",
+    "ios": "react-native run-ios --udid 361B5D2C-1D5B-4BFE-8AB6-5A65DEA4397B",
+    "ios_sm": "react-native run-ios --simulator='iPhone SE (3rd generation)'",
+    "ios_mm": "react-native run-ios --simulator='iPhone 12 mini'",
+    "ios_device": "react-native run-ios --device 'iPhone 16 PM Device'",
+    "clean": "watchman watch-del-all",
     "lint": "eslint .",
     "start": "react-native start",
-    "test": "jest"
+    "test": "jest",
+    "reset": "sh -c 'watchman watch-del-all && yarn start --reset-cache'"
   },
   "dependencies": {
+    "@react-native-firebase/app": "^23.8.6",
+    "@react-native-firebase/firestore": "^23.8.6",
+    "@react-native/new-app-screen": "0.84.0",
     "react": "19.2.3",
     "react-native": "0.84.0",
-    "@react-native/new-app-screen": "0.84.0",
-    "react-native-safe-area-context": "^5.5.2"
+    "react-native-safe-area-context": "^5.5.2",
+    "react-native-webrtc": "^124.0.7"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
@@ -37,5 +45,6 @@
   },
   "engines": {
     "node": ">= 22.11.0"
-  }
+  },
+  "packageManager": "yarn@4.4.1+sha224.fd21d9eb5fba020083811af1d4953acc21eeb9f6ff97efd1b3f9d4de"
 }

@@ -1,25 +1,24 @@
 # Resolve react_native_pods.rb with node to allow for hoisting
-require Pod::Executable.execute_command('node', ['-p',
-  'require.resolve(
-    "react-native/scripts/react_native_pods.rb",
-    {paths: [process.argv[1]]},
-  )', __dir__]).strip
+require Pod::Executable.execute_command(
+  'node',
+  ['-p', 'require.resolve("react-native/scripts/react_native_pods.rb", {paths: [process.argv[1]]})', __dir__]
+).strip
 
 platform :ios, min_ios_version_supported
+# platform :ios, '13.0'
 prepare_react_native_project!
 
-linkage = ENV['USE_FRAMEWORKS']
-if linkage != nil
-  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
-  use_frameworks! :linkage => linkage.to_sym
-end
+# RNFirebase (важно для static frameworks)
+$RNFirebaseAsStaticFramework = true
+
+# ОДИН use_frameworks! (без дублей)
+use_frameworks! :linkage => :static
 
 target 'TestWebRtc' do
   config = use_native_modules!
 
   use_react_native!(
     :path => config[:reactNativePath],
-    # An absolute path to your application root.
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
@@ -27,8 +26,24 @@ target 'TestWebRtc' do
     react_native_post_install(
       installer,
       config[:reactNativePath],
-      :mac_catalyst_enabled => false,
-      # :ccache_enabled => true
+      :mac_catalyst_enabled => false
     )
+
+    installer.pods_project.targets.each do |t|
+      t.build_configurations.each do |c|
+        # ФИКС: Include of non-modular header inside framework module
+        c.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
+      end
+
+      # ✅ FIX RNFirebase + use_frameworks(static):
+      # убирает "RCTBridgeModule must be imported from module RNFBApp..."
+      # и "RCT_EXPORT_MODULE defaults to int"
+      if t.name.start_with?('RNFB')
+        t.build_configurations.each do |c|
+          c.build_settings['CLANG_ENABLE_MODULES'] = 'NO'
+          c.build_settings['DEFINES_MODULE'] = 'NO'
+        end
+      end
+    end
   end
 end
