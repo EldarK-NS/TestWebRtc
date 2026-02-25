@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "646555929444",
+    "project_id": "testwebrtc-f76bc",
+    "storage_bucket": "testwebrtc-f76bc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:646555929444:android:36fbdddc908f0af1e44871",
+        "android_client_info": {
+          "package_name": "com.testwebrtc"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDJ3hFRvCRu5g9WuVkKdU_hEUtesTecilQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
